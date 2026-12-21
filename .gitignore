@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Java
+*.class
+*.jar
+target/
+build/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

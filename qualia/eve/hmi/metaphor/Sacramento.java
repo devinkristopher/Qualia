@@ -1,13 +1,15 @@
+package eve.hmi.metaphor;
+
 /* @author Devin Rogers
- * 
+ *
  * Sacramento is a threaded Clock with a California-style design.
  * The time data is obtained through Java.util.Date and Java.util.Calendar.
- * 
+ *
  * Important notes:
  * If time is of the essence,
  * it's wise to set the thread priority in accordance with urgency.
  * If efficiency is of the essence,
- * it's wise to turn antialiasing OFF. 
+ * it's wise to turn antialiasing OFF.
  */
 
 import javax.swing.*;

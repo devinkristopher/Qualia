@@ -1,3 +1,5 @@
+package eve.hmi.metaphor;
+
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Font;
@@ -93,7 +95,6 @@ class HMIFillBar extends Display {
             MENISCUS_ARC_SIZE,
             MENISCUS_ARC_SIZE)
         );
-        System.out.println("filly: " + fillY);
 
     }
 

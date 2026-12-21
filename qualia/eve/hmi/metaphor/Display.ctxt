@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.params=
+comment0.target=void\ getScreenSpace()
+comment1.params=
+comment1.target=void\ fillBlade()
+comment2.params=
+comment2.target=void\ fillVolume()
+comment3.params=
+comment3.target=void\ drawFrame()
+comment4.params=g
+comment4.target=void\ cleanUp(java.awt.Graphics2D)
+numComments=5

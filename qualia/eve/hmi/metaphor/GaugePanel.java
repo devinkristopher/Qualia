@@ -1,15 +1,17 @@
+package eve.hmi.metaphor;
+
 /* @author Devin Rogers
- * 
+ *
  * The custom JPanel class for the GaugePanel radial gauge.
- * 
+ *
  * The interface design of this gauge is vehicle-oriented.
  * To display information in an effective manner, this gauge displays multiple data points:
  * - a numeric value to no decimal points (e.g., MPH)
  * - a numeric value to correspond to the perimeter of the circle (e.g., RPM)
- * 
+ *
  * MPH:
  * - has a threshold that, once passed, will change the text color to orange
- * 
+ *
  * RPM:
  * - has a 'redline' zone that is displayed within the circle's border
  * - has a 'fill' zone that acts as the current progress
@@ -19,6 +21,7 @@
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
@@ -27,8 +30,12 @@ import java.awt.RenderingHints;
 import java.awt.geom.Arc2D;
 import java.awt.geom.Line2D;
 import java.awt.Point;
+import javax.swing.JComponent;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 class GaugePanel extends Display {
   // the MPH value
@@ -82,6 +89,7 @@ class GaugePanel extends Display {
 
   void setSpeed(double mphValue) {
     this.mphValue = mphValue;
+    repaint();
   }
 
   void setRange(double minValue, double maxValue) {
@@ -160,6 +168,9 @@ class GaugePanel extends Display {
 
   void drawSpeedometerValue(Graphics2D g, Font stringFont) {
     g.setColor(new Color(255, 255, 255));
+    speedometer2.setMinimumSize(null);
+    speedometer2.setMaximumSize(null);
+    speedometer2.setPreferredSize(null);
     speedometer1.setForeground(Color.WHITE);
     speedometer2.setForeground(Color.WHITE);
     speedometer3.setForeground(Color.WHITE);
@@ -174,13 +185,21 @@ class GaugePanel extends Display {
     revalidate();
     removeAll();
 
+    double sizeMetric;
+    System.out.println("getWidth: " + getWidth());
+    System.out.println("getHeight: " + getHeight());
+    System.out.println("circlew: " + circlew);
+    sizeMetric = getWidth();
     switch (speedometer.length()) {
       case 1:
         speedometer2.setText(speedometer);
-        speedometer2.setLocation((int) (getWidth() * (speedometerBaseline + speedometerOffset)),
+        speedometer2.setLocation((int) (sizeMetric * (speedometerBaseline + speedometerOffset)),
             (int) (y0 - length * .7));
-        add(speedometer2);
-        break;
+
+
+
+      add(speedometer2);
+      break;
       case 2:
         speedometer1.setText(speedometer.substring(0, 1));
         speedometer2.setText(speedometer.substring(1, 2));
@@ -188,8 +207,8 @@ class GaugePanel extends Display {
           speedometer1.setForeground(Color.ORANGE);
           speedometer2.setForeground(Color.ORANGE);
         }
-        speedometer1.setLocation((int) (getWidth() * (speedometerBaseline + .05)), (int) (y0 - length * .7));
-        speedometer2.setLocation((int) (getWidth() * ((speedometerBaseline + .05) + speedometerOffset)),
+        speedometer1.setLocation((int) (sizeMetric * (speedometerBaseline + .05)), (int) (y0 - length * .7));
+        speedometer2.setLocation((int) (sizeMetric * ((speedometerBaseline + .05) + speedometerOffset)),
             (int) (y0 - length * .7));
         add(speedometer1);
         add(speedometer2);
@@ -203,10 +222,10 @@ class GaugePanel extends Display {
           speedometer2.setForeground(Color.ORANGE);
           speedometer3.setForeground(Color.ORANGE);
         }
-        speedometer1.setLocation((int) (getWidth() * speedometerBaseline), (int) (y0 - length * .7));
-        speedometer2.setLocation((int) (getWidth() * (speedometerBaseline + speedometerOffset)),
+        speedometer1.setLocation((int) (sizeMetric * speedometerBaseline), (int) (y0 - length * .7));
+        speedometer2.setLocation((int) (sizeMetric * (speedometerBaseline + speedometerOffset)),
             (int) (y0 - length * .7));
-        speedometer3.setLocation((int) (getWidth() * (speedometerBaseline + (speedometerOffset * 2))),
+        speedometer3.setLocation((int) (sizeMetric * (speedometerBaseline + (speedometerOffset * 2))),
             (int) (y0 - length * .7));
         add(speedometer1);
         add(speedometer2);
@@ -231,7 +250,7 @@ class GaugePanel extends Display {
     g.setColor(new Color(15, 220, 15));
     g.draw(fillRPM);
     g.fill(fillRPM);
-    
+
   }
 
   void calculateScreenSpace() {
@@ -276,7 +295,16 @@ class GaugePanel extends Display {
     drawSpeedometerValue(g, stringFont);
     g.setColor(Color.RED);
     drawTachometerValue(g, tachStringFont);
-    
+
   }
 
+  public class LabelComponent extends JComponent {
+
+    @Override
+    public void paintComponent(Graphics g)
+    {
+        JLabel label = new JLabel("0");
+        add(label);
+    }
+  }
 }

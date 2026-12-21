@@ -1,0 +1,22 @@
+#BlueJ class context
+comment0.params=width\ height\ threadPriority
+comment0.target=Sacramento(int,\ int,\ int)
+comment1.params=
+comment1.target=void\ start()
+comment2.params=
+comment2.target=void\ stop()
+comment3.params=cal
+comment3.target=void\ setTime(java.util.Calendar)
+comment4.params=
+comment4.target=void\ run()
+comment5.params=angle\ radius\ g
+comment5.target=void\ drawSecondsHand(double,\ int,\ java.awt.Graphics)
+comment6.params=angle\ radius\ g
+comment6.target=void\ drawHands(double,\ int,\ java.awt.Graphics)
+comment7.params=g2\ g
+comment7.target=void\ fillBlade(java.awt.Graphics2D,\ java.awt.Graphics)
+comment8.params=
+comment8.target=void\ getScreenSpace()
+comment9.params=g
+comment9.target=void\ paintComponent(java.awt.Graphics)
+numComments=10

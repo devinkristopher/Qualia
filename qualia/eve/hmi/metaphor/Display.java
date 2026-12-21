@@ -1,3 +1,5 @@
+package eve.hmi.metaphor;
+
 import javax.swing.JPanel;
 import java.awt.Graphics2D;
 
@@ -7,20 +9,20 @@ public abstract class Display extends JPanel {
     }
 
     void fillBlade() {
-        
+
     }
 
     void fillVolume() {
-        
+
     }
 
     void drawFrame() {
-        
+
     }
 
     void cleanUp(Graphics2D g) {
         g.dispose();
     }
 
-    
+
 }

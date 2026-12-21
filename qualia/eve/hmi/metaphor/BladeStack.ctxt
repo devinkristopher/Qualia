@@ -1,0 +1,18 @@
+#BlueJ class context
+comment0.params=value
+comment0.target=void\ setValue(double)
+comment1.params=minValue\ maxValue
+comment1.target=void\ setRange(double,\ double)
+comment2.params=
+comment2.target=void\ getScreenSpace()
+comment3.params=g
+comment3.target=void\ fillBlade(java.awt.Graphics2D)
+comment4.params=g
+comment4.target=void\ fillVolume(java.awt.Graphics2D)
+comment5.params=g
+comment5.target=void\ drawLabel(java.awt.Graphics2D)
+comment6.params=g
+comment6.target=void\ drawFrame(java.awt.Graphics2D)
+comment7.params=gr
+comment7.target=void\ paintComponent(java.awt.Graphics)
+numComments=8
