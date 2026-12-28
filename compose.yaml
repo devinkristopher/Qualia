@@ -27,3 +27,27 @@ services:
       - no-new-privileges:true
 
     restart: "no"
+
+  simulator:
+    profiles:
+      - simulation
+
+    image: qualia-telemetry-sim:dev
+
+    build:
+      context: ./telemetry
+
+    environment:
+      QUALIA_HOST: hmi
+      QUALIA_PORT: "5090"
+
+    depends_on:
+      - hmi
+
+    user: "65534:65534"
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true

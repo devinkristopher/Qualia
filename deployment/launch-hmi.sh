@@ -32,4 +32,5 @@ sudo env \
     QUALIA_GID="$(id -g)" \
     QUALIA_DISPLAY="$DISPLAY_NAME" \
     QUALIA_XAUTH_FILE="$AUTH_FILE" \
+    COMPOSE_PROFILES="${COMPOSE_PROFILES:-}" \
     docker compose up --no-build

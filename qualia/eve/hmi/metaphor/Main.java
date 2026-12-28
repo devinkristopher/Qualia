@@ -75,7 +75,11 @@ public class Main {
           receive = new DatagramPacket(rx_msg, rx_msg.length);
           socket.receive(receive);
           System.out.println("Python: " + data(rx_msg));
-          String str_msg = new String(rx_msg, "UTF-8");
+          String str_msg = new String(
+              receive.getData(),
+              receive.getOffset(),
+              receive.getLength(),
+              java.nio.charset.StandardCharsets.UTF_8).trim();
           if (str_msg.contains("mph")) {
             str_msg = str_msg.replace(" mph", "");
             mphValue = Double.parseDouble(str_msg);
