@@ -1,0 +1,73 @@
+name: Build and publish Qualia containers
+
+on:
+  push:
+    branches:
+      - main
+      - feat/containerized-deployment
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - name: Build container images
+        run: |
+          docker build --platform linux/arm64 \
+            --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            -t qualia-hmi:ci .
+
+          docker build --platform linux/arm64 \
+            --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            -t qualia-telemetry-sim:ci telemetry/
+
+      - name: Verify container runtimes
+        run: |
+          docker run --rm --entrypoint java qualia-hmi:ci -version
+
+          docker run --rm --entrypoint python \
+            qualia-telemetry-sim:ci \
+            -m py_compile /app/simulator.py
+
+      - name: Authenticate with registries
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | \
+            docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+          printf '%s' "$DOCKERHUB_TOKEN" | \
+            docker login -u devinkreezy --password-stdin
+
+      - name: Publish identical images to both registries
+        run: |
+          COMMIT_TAG="sha-${GITHUB_SHA}"
+
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            CHANNEL="edge"
+          else
+            CHANNEL="dev"
+          fi
+
+          for IMAGE in qualia-hmi qualia-telemetry-sim; do
+            for REGISTRY in ghcr.io/devinkristopher devinkreezy; do
+              for TAG in "$COMMIT_TAG" "$CHANNEL"; do
+                TARGET="$REGISTRY/$IMAGE:$TAG"
+                docker tag "$IMAGE:ci" "$TARGET"
+                docker push "$TARGET"
+              done
+            done
+          done
