@@ -72,3 +72,20 @@ operation. Native Java was installed during troubleshooting.
 - Automatic graphical-session startup
 - Display scaling and repaint optimization
 - Automated rendering diagnostics
+
+## Verified container deployment milestone
+
+December 28, 2026.
+
+The Qualia HMI was successfully launched on a Raspberry
+Pi 3 Model B+ using Docker Compose and OpenJDK 21.
+
+A simulated UDP datagram containing "45 mph" was sent
+to port 5090 on the Raspberry Pi. The dashboard visibly
+updated to display 45 MPH.
+
+This verifies the container build, graphical integration,
+launcher, Compose networking, and MPH telemetry reception.
+
+Physical OBD-II connectivity and RPM telemetry remain
+pending validation.
